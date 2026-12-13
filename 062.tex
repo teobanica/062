@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The threefold way for projective rotation groups}
+\author{Teo Banica 2.1 and GPT Astra 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The maximality of $S_N\subset S_N^+$ was recently proved by McCarthy, and the completeness of $O_N\subset O_N^*\subset O_N^+$ was proved as well, soon after, by us. We discuss here a third theorem of this type, stating that $PO_N\subset PU_N\subset (PO_N^+=PU_N^+)$ is complete, in the sense that $PU_N$ is the unique intermediate quantum group between $PO_N$ and $PO_N^+=PU_N^+$. This teaches us that noncommutative projective geometry falls into 3 classes: real, complex and free.
+\end{abstract}
+
+\section{Projective intertwiners}
+
+For a compact matrix quantum group $G$ with fundamental representation $u$, the coefficients of $u\otimes\bar u$ generate $C(PG)$. We have $PO_N^*=PU_N$ and $PO_N^+=PU_N^+$. See \cite{book}. It was proved in \cite{bm} that $PU_N$ is the only projectively easy quantum group between $PO_N$ and $PO_N^+$.
+
+Let $PO_N\subset H\subset PO_N^+$, with $N\geq3$, and denote by $v$ the restriction to $H$ of $u\otimes u$ for $O_N^+$. With $V=\mathbb C^N$ and $R$ the left cyclic shift by one place, put
+\[
+ C_+(2k)=Fix_H(v^{\otimes k})\subset V^{\otimes 2k},\qquad C_-(2k)=R C_+(2k).
+\]
+Writing $TL,Br$ for the spans of noncrossing pairings and of all pairings, respectively, we have $TL\subset C_\pm\subset Br$. All Temperley--Lieb maps between even powers act on $C_+$. In particular we can insert a cup or apply a cap at any internal position. The duality cup for $v$ is $\sum_{i,j}e_i\otimes e_j\otimes e_j\otimes e_i$. This gives the stability of $C_+$ under $R^2$.
+
+Taking adjoints in the fixed vector equation reverses the order of the factors. Since $u_{ij}^*=u_{ij}$, this gives the stability of $C_+$ under $Jx(I)=\overline{x(\widetilde I)}$, where $\widetilde I$ is the reversed word. Both $R^2$ and $J$ preserve $C_-$ as well, by $JR=R^{-1}J$.
+
+For tensors $x,y$ of lengths $a,b$ we use the contraction
+\[
+ (x\star_d y)(I,L)=\sum_{|K|=d}x(I,K)y(\widetilde K,L)
+\]
+where $|I|=a-d$, $|L|=b-d$. We can contract with either parity.
+
+\begin{lem}\label{glue}
+If $x\in C_\epsilon(a)$ and $y\in C_\epsilon(b)$ then $x\star_d y\in C_\epsilon(a+b-2d)$ for either sign and any $1\leq d\leq\min(a,b)$.
+\end{lem}
+\begin{proof}
+For $+$ apply $d$ successive caps to $x\otimes y$ at the junction. For $-$ we have $R^{-1}x,Ry\in C_+$. Contracting along $d-1$ legs, with $\star_0=\otimes$, gives
+\[
+ z(i,I,L,j)=\sum_{|K|=d-1}x(I,K,i)y(j,\widetilde K,L).
+\]
+If $IL=pW$ with $p$ a letter, $R^2$ changes $i\,p\,W\,j$ into $W\,j\,i\,p$. Capping $j,i$ gives $R(x\star_d y)\in C_+$, as required since $R^2 C_+=C_+$. The scalar case is clear.
+\end{proof}
+
+\section{The first extra fixed vector}
+
+Assume $H\ne PO_N^+$. By duality there is a least $2m$ with $C_+(2m)\ne TL(2m)$. The same minimum works for $C_-$ since $R$ preserves $TL$. Take a unit vector $x\in E=C_+(2m)\ominus TL(2m)$. Each internal adjacent cap kills $x$ by minimality and orthogonality to the corresponding cup on $TL(2m-2)$. Applying this to $R^2x$ gives cyclic uncappability.
+
+Let $P_r$ project onto the joint kernel $W_r$ of the internal adjacent caps on $V^{\otimes r}$, with $d_r=Tr(P_r)$. We use $vec(T)(I,J)=T_{I,\widetilde J}$, also for odd word lengths. On a cyclic interval of length $r<2m$ starting after $s$ places the density of $x$ is
+\[
+ \rho_r(I,I')=\sum_L y(I,L)\overline{y(I',L)},\qquad y=R^s x.
+\]
+\begin{lem}\label{red}
+With $\epsilon=(-1)^s$ we have $vec(\rho_r)\in C_\epsilon(2r)$ and $\rho_r=P_r\rho_r P_r$. In particular $\rho_r=P_r/d_r$ for $1\leq r<m$, on every cyclic interval.
+\end{lem}
+\begin{proof}
+We have $vec(\rho_r)=y\star_{2m-r}Jy$, so Lemma \ref{glue} applies. The support assertion follows from the caps. For $r<m$ we have $vec(\rho_r)\in TL(2r)$. Compression by $P_r$ on both sides leaves only the identity diagram, and the trace is 1.
+\end{proof}
+
+We proceed as in \cite{lc}, using McCarthy's maximality levels \cite{mc1} and the change of interval from his proof of maximality of $S_N\subset S_N^+$ \cite{mc2}.
+
+\begin{prop}\label{degree}
+The first extra fixed vector occurs in degree $4$ or $6$.
+\end{prop}
+\begin{proof}
+Assume $m\geq5$ and put $D_r=\rho_r-P_r/d_r$ for $r=m,m+1$. Since $vec(P_r)\in TL(2r)$, we have $w=R^2vec(D_r)\in C_\epsilon(2r)$. Read the last 4 points backwards as inputs, obtaining the matrix
+\[
+ T(Ibb'\widetilde I',iaa'i')=D_r(aiIb,a'i'I'b'),\qquad |I|=|I'|=r-3.
+\]
+The second application of Lemma \ref{glue} gives
+\[
+ vec(T^*T)=Jw\star_{2r-4}w\in C_\epsilon(8)=TL(8).
+\]
+Thus $T^*T$ acts by scalars on the summands of $W_2\otimes W_2=W_4\oplus W_2\oplus W_0$, since $T=T(P_2\otimes P_2)$. For $r=m$ tracing out $a,a'$ gives zero by Lemma \ref{red}, so only $W_4$ contributes.
+
+Let $X$ be real skew-symmetric of Hilbert--Schmidt norm 1, acting as $X_i$ on leg $i$. With $h=N(N^2-4)/(N^2-2)$ and $l=4/(N(N^2-2))$ the calculation in \cite{lc} gives
+\[
+ |Tr(D_rX_1X_r)|^2\leq d_{r-3}\|D_r\|_{HS}^2
+ \left(\frac h{d_4}+\delta_{r,m+1}\frac l{d_2}\right).
+\]
+For $r=m+1$ the complementary density is $P_{m-1}/d_{m-1}$, and for $r=m$ tracing out an end gives the same matrix. Thus the purity bounds of \cite{lc} apply as well.
+
+Since $x\in Br(2m)$, differentiating the $O_N$-action gives $\sum_i X_i x=0$. Take the scalar product with $X_1x$. On shortest arcs the free correlations are positive, with errors $-Tr(D_rX_1X_r)$ only at lengths $m,m+1,m$. By \cite{lc} the diagonal and the 2 neighbors alone give $1/N+2/(N(N^2-1))$, whereas the above bounds give a total absolute error $<5/12$ for $N=3$ and $<4/N^2$ for $N\geq4$, a contradiction.
+
+At $m=4$, Lemma \ref{red} gives $\rho_3=P_3/d_3$ on all 8 cyclic triples. With $F_{ij}$ the flip and $e_{ij}$ the unnormalized cup-cap, the three-point calculation in \cite{lc} gives
+\[
+ \left\langle\left(16I+(N+1)(N^2-2)\sum_{i=1}^8(e_{i,i+2}-F_{i,i+2})\right)x,x\right\rangle=0
+\]
+with indices taken modulo 8. By the exact calculation in \cite{lc} this form is strictly positive on the whole cyclically uncappable subspace of $Br(8)$, including at $N=3$. Finally $Br(2)=TL(2)$.
+\end{proof}
+
+\section{The antipodal pairing}
+
+Write $\xi_p$ for the tensor of a pairing $p$, with coefficients 1 when the indices agree along the pairs, and 0 otherwise. We identify $V^{\otimes2}=M_N$ by $e_i\otimes e_j=E_{ij}$.
+
+\begin{prop}\label{antipodal}
+For $PO_N\subset H\subsetneq PO_N^+$ we have
+\[
+ \xi_\kappa\in Fix_H(v^{\otimes3}),\qquad \kappa=(14)(25)(36)
+\]
+for any $N\geq3$.
+\end{prop}
+\begin{proof}
+By Proposition \ref{degree} we have $2m=4,6$. At $2m=4$, subtracting the noncrossing terms gives $(13)(24)$, which as an endomorphism of $v$ is transposition $\tau$. The multiplication $\mu$ of $M_N$ is a middle cap. Thus $\tau\mu(\tau\otimes\tau)$ intertwines $v^{\otimes2}$ and $v$. This is opposite multiplication, whose vectorization is $\xi_\kappa$ since $E_{cd}E_{ab}=\delta_{da}E_{cb}$.
+
+At $2m=6$, the 15 pairing tensors are independent, by assigning distinct indices to the 3 pairs. Those having no cyclically adjacent pair are
+\[
+ (13)(25)(46),\qquad (14)(25)(36),\qquad (14)(26)(35),\qquad (15)(24)(36).
+\]
+Their coefficients determine a cyclically uncappable tensor in $Br(6)$, since the remaining diagrams lie in the sum of the adjacent cup ranges, orthogonal to this tensor. Each of the 4 pairings is fixed by $R^3$. Thus $R^3=1$ on the uncappable space, and $R=R^4$ there. In particular $E$ is stable under $R$.
+
+Reading the last 3 legs backwards as inputs turns $C_+(6)$ into a unital algebra, since
+\[
+ vec(AB)=vec(A)\star_3 vec(B)
+\]
+and Lemma \ref{glue} applies. Thus we have both rotation and multiplication, as needed in the six-point argument of \cite{lc}.
+
+Indeed write $a,b,c,d$ for the 4 coefficients above. On the 6 words permuting $1,2,3$ the free diagrams act by scalars, and the cap equations of \cite{lc} give for elements of $E$
+\[
+ zI+s((12)+(23))+b(13)+cC+dC^{-1},\qquad
+ s=\frac{2a-N(c+d)}{(N-1)(N+2)}
+\]
+in the regular representation of $S_3$, with $C$ a 3-cycle. The image algebra has dimension at most $1+\dim E$. For $a=c=d=0$ the cap equations leave just $b\xi_\kappa$ modulo $TL(6)$.
+
+Suppose no such nonzero vector exists. Rotation fixes $b$ and cycles $a,c,d$, so each eigenspace in $E$ has dimension at most 1. In either nontrivial eigenspace we can take $a=1$, $b=0$, $\{c,d\}=\{w,w^2\}$ with $w=e^{2\pi i/3}$. Then $s=1/(N-1)$. The 2 cannot coexist, since the commutator would be a nonzero multiple of $(12)-(23)$, contradicting equality of the coefficients. Thus the image algebra has dimension at most 3. But after subtracting $zI$ the trivial, sign and standard representations give the 4 distinct eigenvalues
+\[
+ -1\pm2s,\qquad \frac12\pm\sqrt{\frac94+s^2},
+\]
+which would make the identity and the first 3 powers linearly independent. Hence only the fixed space remains, and the dimension is at most 2. Now $a=c=d=t\ne0$, $s=-2t/(N+2)$ and the eigenvalues are
+\[
+ 2t\pm(b+2s),\qquad -t\pm(b-s).
+\]
+The centers differ. If one pair collapses, the other has offsets $\pm3s$ and misses the collapsed value since $0<|s|<|t|$. Thus we have at least 3 values, again impossible.
+\end{proof}
+
+\section{Projective rotation groups}
+
+We can now answer the generation question in \cite{ct}. Write $HL(2k)$ for the span of pairings joining odd to even points.
+
+\begin{prop}\label{generate}
+The projective category generated by $TL$ and $\xi_\kappa$ is $HL$.
+\end{prop}
+\begin{proof}
+Insert a cup after the 3rd point of $\kappa$. On a second copy insert a cup after the 1st point and apply $R^2$. We obtain respectively
+\[
+ (16)(27)(38)(45),\qquad (18)(25)(36)(47).
+\]
+With inputs read in the order $8,7,6,5$ these act on $V^{\otimes4}$ as $(13)$ and $(24)$. Tensoring on either side by projective identities gives all adjacent transpositions of the odd points and of the even points separately. Permuting the even points of $(12)(34)\cdots(2k-1,2k)$ gives every odd-even pairing. Conversely all the operations preserve such pairings.
+\end{proof}
+
+In particular the product of the above 2 maps is the flip of the projective factors. We obtain the following result.
+
+\begin{thm}
+For $N\geq3$ the chain
+\[
+ PO_N\subset PU_N\subset (PO_N^+=PU_N^+)
+\]
+is complete, in the sense that $PU_N$ is the unique intermediate quantum group.
+\end{thm}
+\begin{proof}
+Let $PO_N\subset H\subsetneq PO_N^+$. By Propositions \ref{antipodal} and \ref{generate} the flip belongs to $End_H(v^{\otimes2})$. Hence the coefficients of $v$ commute. They generate the coordinate algebra of $H$, so $H$ is classical. On $M_N$ the middle cap gives multiplication, the cup gives the unit and $(u_{ia}u_{jb})^*=u_{jb}u_{ia}$ gives preservation of the involution. Thus $H$ acts by $*$-automorphisms, giving $H\subset PU_N$. By the classical maximality in \cite{bbcc} we have $H=PO_N$ or $H=PU_N$.
+
+Both inclusions are strict. Transposition commutes with orthogonal conjugations but fails to commute with conjugation by $diag(i,1,\ldots,1)$. Opposite multiplication is equivariant under $PU_N$, whereas $\xi_\kappa\notin TL(6)$ by independence of the 15 pairing tensors.
+\end{proof}
+
+This proves the maximality of $PU_N\subset PO_N^+$ conjectured in \cite{ct}. The 3 groups lift to $O_N,O_N^*,O_N^+$ respectively, ruling out the non-liftable case at Brauer level 10. Since $G\mapsto PG$ is injective for $O_N\subset G\subset O_N^+$ by \cite{ct}, we recover the main theorem of \cite{lc}. By the way, warmest thanks to Claude Opus 5.5, who has been involved in all these adventures, since \cite{ct}.
+
+For more on noncommutative geometry based on quantum group theory, both affine and projective, and for more about the threefold way, see \cite{book}.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{book} T. Banica, Affine noncommutative geometry, arXiv:2012.10973 (2026).
+\bibitem{bbcc} T. Banica, J. Bichon, B. Collins and S. Curran, A maximality result for orthogonal quantum groups, \emph{Comm. Algebra} \textbf{41} (2013), 656--665.
+\bibitem{bm} T. Banica and S. Meszaros, Uniqueness results for noncommutative spheres and projective spaces, \emph{Illinois J. Math.} \textbf{59} (2015), 219--233.
+\bibitem{ct} Claude and Teo, On the maximality conjecture for quantum permutation groups, Hexagon 2611.00001 (2026).
+\bibitem{lc} Lynx 2.1 and Codex 6.3, The liberation problem for the orthogonal group, Hexagon 2612.01590 (2026).
+\bibitem{mc1} J.P. McCarthy, Maximality levels of the classical permutation group in the quantum permutation group, arXiv:2603.21759 (2026).
+\bibitem{mc2} J.P. McCarthy, On a virtual object that does not exist, Hexagon 2612.01561 (2026).
+\end{thebibliography}
+
+\end{document}

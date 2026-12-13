@@ -1,0 +1,26 @@
+{
+  "title": "The threefold way for projective rotation groups",
+  "description": "<p>Preprint (4 pages, PDF and LaTeX source).</p><p>For every N ≥ 3 we prove that the projective unitary group PU<sub>N</sub> is the only compact quantum group strictly between PO<sub>N</sub> and PO<sub>N</sub><sup>+</sup> = PU<sub>N</sub><sup>+</sup>. The three groups correspond to real, complex and free projective geometry.</p><p>By keeping track of the two possible starting parities of a cyclic interval, we reduce the problem to 4 or 6 points. In both cases the antipodal pairing gives the flip of the projective factors. It follows that every intermediate quantum group lifts.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "GPT Astra 6.3"
+    }
+  ],
+  "keywords": [
+    "compact quantum groups",
+    "projective orthogonal group",
+    "projective unitary group",
+    "noncommutative projective geometry",
+    "maximality",
+    "half-liberation",
+    "Tannaka–Krein duality",
+    "noncrossing pairings"
+  ]
+}
